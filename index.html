@@ -532,6 +532,21 @@ section[id] { scroll-margin-top: 84px; }
 .proj-figure { position: relative; width: fit-content; max-width: 100%; margin: 0 auto 22px; border: 1px solid var(--border-hairline); border-radius: var(--radius-3);
   overflow: hidden; background: #fff; }
 .proj-figure img { display: block; width: auto; height: auto; max-width: 100%; max-height: 460px; object-fit: contain; background: #fff; }
+/* About / biography */
+.about__body { max-width: 78ch; }
+.about__p { font-size: 17px; line-height: 1.7; color: var(--text-body); margin: 0 0 18px; }
+.about__p:last-child { margin-bottom: 0; }
+@media (max-width: 760px) { .about__p { font-size: 15.5px; } }
+/* project gallery */
+.proj-gallery { margin: 0 auto 22px; }
+.proj-figure--gallery { margin-bottom: 10px; background: #141821; }
+.proj-figure--gallery img { background: #141821; }
+.proj-gallery__open { display: block; cursor: zoom-in; }
+.proj-gallery__cap { font-size: 13px; line-height: 1.5; color: var(--text-muted); margin: 0 0 10px; min-height: 2.9em; }
+.proj-gallery__thumbs { display: flex; gap: 8px; flex-wrap: wrap; }
+.proj-gallery__thumb { padding: 0; border: 1px solid var(--border-hairline); border-radius: var(--radius-2); background: #141821; cursor: pointer; width: 76px; height: 52px; overflow: hidden; opacity: .72; transition: opacity .15s, border-color .15s; }
+.proj-gallery__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.proj-gallery__thumb:hover, .proj-gallery__thumb.is-active { opacity: 1; border-color: var(--signal-500); }
 /* matted figures: a white margin keeps the corner ticks off the image edges (e.g. figures with text in a corner) */
 .proj-figure--matted { padding: 16px; }
 .proj-figure figcaption { position: absolute; bottom: 12px; left: 14px; font-family: var(--font-mono); font-size: 12px;
@@ -3041,12 +3056,17 @@ window.SITE = {
     { deg: 'Ph.D', field: 'ECE · Nanotech' },
   ],
 
+  bio: [
+    'Majid Haji Bagheri is a PhD candidate in the Electrical and Computer Engineering (ECE) department at the University of Waterloo, Canada, and a member of the Waterloo Institute for Nanotechnology (WIN) and the Institute for Quantum Computing (IQC). He holds a BSc in Condensed Matter Physics from the Iran University of Science and Technology (IUST) (2018) and an MSc in Physics from Sharif University of Technology (SUT) (2021). Majid has actively contributed to various projects, including those involving silicon- and tin-based anodes for ion batteries, sensors, energy storage and energy harvesting. His work centers on the design, synthesis, and characterization of advanced nanomaterials for next-generation energy harvesting systems.',
+    'Majid’s research explores energy harvesting, alongside machine learning-driven approaches for developing intelligent, self-powered electronics and sensors. His contributions include self-healable nanogenerators, self-powered acoustic sensing and classification platforms, and smart systems for structural health monitoring in aerospace environments. Majid’s work supports the development of intelligent, battery-free sensor networks and sustainable technologies for real-world deployment in challenging operational conditions. He also studies ferroelectric and piezoelectric materials at cryogenic and low temperatures, investigating their phase transitions and domain evolution through experimental characterization and phase-field simulations, with the goal of sensors that perform reliably in harsh environments.',
+    'Majid’s experimental expertise also extends to cleanroom micro- and nanofabrication of III-V semiconductor heterostructure devices. This includes maskless optical lithography, bilayer resist processing and lift-off, wet chemical etching of GaAs/AlGaAs, ohmic contact formation by e-beam evaporation and rapid thermal annealing, and plasma-enhanced chemical vapour deposition (PECVD) of gate dielectrics. He also does device inspection by stylus profilometry, optical microscopy and scanning electron microscopy (SEM), and develops and documents process flows.',
+  ],
   stats: [
     { value: '17', label: 'Peer-reviewed publications' },
     { value: '2', unit: 'patents', label: 'In preparation — lone-pair-induced PENG · non-ferroelectric multilayer PENG · low-temp aerospace' },
     { value: 'Nature', label: 'Co-author · Communications 2024' },
     { value: '4+', unit: 'yrs', label: 'Industry R&D · NRC · VITC' },
-    { value: 'Fall 2026', label: 'PhD graduation (expected)' },
+    { value: 'Winter 2027', label: 'PhD graduation (expected)' },
   ],
 
   projects: [
@@ -3054,15 +3074,39 @@ window.SITE = {
       id: 'lonepair',
       pimg: 'assets/figures/papers/014.webp',
       palt: 'Graphical abstract: electron-localization map of the Sn lone pair, the distorted SnCl6 octahedron, and a wristwatch powered at minus 50 degrees Celsius',
-      tag: 'First author · Advanced Functional Materials (accepted)',
+      tag: 'First author · Advanced Functional Materials 2026',
       year: '2023–2026',
       title: 'Lone-pair-induced lattice distortion in a lead-free perovskite nanogenerator',
       blurb: 'A lead-free 2D Ruddlesden–Popper perovskite, (ATHP)₂SnCl₄, in which the stereochemically active Sn²⁺ lone pair distorts the [SnCl₆]⁴⁻ octahedra (about 4× the distortion of the lead analogue) and breaks inversion symmetry. Blended into P(VDF-TrFE), it powers a commercial wristwatch for more than 15 minutes at −50 °C.',
       role: 'Synthesized the single crystals under inert atmosphere; solved the structure by single-crystal XRD; confirmed non-centrosymmetry by SHG microscopy and the active lone pair by DFT (PDOS, ELF) and XPS; fabricated the composite PENG and characterized it from room temperature down to −90 °C in a custom cryogenic chamber.',
       approach: 'Lone-pair engineering · single-crystal XRD · SHG · XPS · DFT (Quantum ESPRESSO) · P(VDF-TrFE) composite · cryogenic & humidity testing.',
-      outcome: 'd₃₃ of 65.7 pC·N⁻¹, 2.34 mW·cm⁻² power density and 203 V peak-to-peak open-circuit voltage; keeps 65% of its voltage at −90 °C (about 3.5× better retention than pure P(VDF-TrFE)). First-author paper accepted in Advanced Functional Materials (2026); presented at WIN Day 2026.',
+      outcome: 'd₃₃ of 65.7 pC·N⁻¹, 2.34 mW·cm⁻² power density and 203 V peak-to-peak open-circuit voltage; keeps 65% of its voltage at −90 °C (about 3.5× better retention than pure P(VDF-TrFE)). First-author paper published in Advanced Functional Materials 36, e78818 (2026); presented at WIN Day 2026.',
       keywords: ['PENG', 'lead-free', 'lone pair', 'cryogenic', 'DFT'],
       icon: 'Atom',
+      href: 'https://doi.org/10.1002/adfm.78818',
+      cta: 'Read the paper',
+    },
+    {
+      id: 'iqc',
+      pimg: 'assets/figures/projects/09_iqc_hall_bar_micrograph.webp',
+      palt: 'Optical micrograph of a gated Hall bar with six voltage probes, 100 micrometre bar width and 200 micrometre probe spacing',
+      gallery: [
+        { src: 'assets/figures/projects/09_iqc_hall_bar_micrograph.webp', alt: 'Optical micrograph of a fabricated gated Hall bar', cap: 'Gated Hall bar on an undoped GaAs/AlGaAs heterostructure (optical micrograph): 100 µm-wide channel, 200 µm probe spacing.' },
+        { src: 'assets/figures/projects/09a_iqc_hall_bar_measurement.webp', alt: 'Hall-bar measurement schematic with current contacts, voltage probes and Lorentz force', cap: 'Hall measurement: the Lorentz force pushes carriers to one edge; V_xy gives the density n and V_xx the mobility µ.' },
+        { src: 'assets/figures/projects/09b_iqc_band_diagram_2deg_2dhg.webp', alt: 'Band diagrams showing a gate-induced 2D electron gas and 2D hole gas', cap: 'Ambipolar operation: a positive top gate induces a 2D electron gas, a negative one a 2D hole gas, at the same AlGaAs/GaAs interface (schematic).' },
+        { src: 'assets/figures/projects/09c_iqc_single_electron_pump.webp', alt: 'Single-electron pump cycle and quantized current staircase', cap: 'Single-electron pump: load, capture and eject one electron per RF cycle, giving current plateaus at I = n e f (schematic).' },
+      ],
+      tag: 'Institute for Quantum Computing · Prof. Jonathan Baugh',
+      year: 'Oct 2026–present',
+      title: 'Dopant-free GaAs/AlGaAs quantum devices — ambipolar Hall bars & single-electron pumps',
+      blurb: 'Cleanroom fabrication of dopant-free (undoped) GaAs/AlGaAs heterostructure devices at the Institute for Quantum Computing: gated ambipolar Hall bars that characterize 2D electron and hole gases, and single-electron pumps for quantum photonics and metrology.',
+      role: 'Part-time Nanofabrication Research Associate in Prof. Jonathan Baugh’s group: fabricated ambipolar Hall bars through a 5-step lithography process (mesa isolation, n- and p-type ohmic contacts, gate dielectric with vias, top gate with bond pads), troubleshot and reworked process issues, and wrote the group’s Hall-bar process flow and bilingual cleanroom step guides.',
+      approach: 'Maskless optical lithography (Heidelberg MLA) with MMA/S1811 bilayer resist · wet etching of GaAs/AlGaAs with profilometer depth calibration · recessed Ni/AuGe/Ni ohmic contacts by angled e-beam evaporation and rapid thermal annealing · PECVD SiO₂ gate dielectric, BOE vias, Ti/Au top gates · optical microscopy and SEM inspection.',
+      outcome: 'Working Hall-bar process flow and step guides for the group, in the Quantum-Nano Fabrication and Characterization Facility (QNFCF).',
+      keywords: ['GaAs/AlGaAs', 'Hall bar', '2DEG / 2DHG', 'nanofabrication', 'IQC'],
+      icon: 'Atom',
+      href: 'https://uwaterloo.ca/baugh-research-lab',
+      cta: 'Baugh Research Lab',
     },
     {
       id: 'phasefield',
@@ -3104,7 +3148,7 @@ window.SITE = {
       title: 'ML-enabled self-powered acoustic sensing — NRC collaboration',
       blurb: 'A fully self-powered triboelectric microphone that harvests energy from ambient noise and classifies live sound with machine learning — developed end-to-end in collaboration with the National Research Council of Canada.',
       role: 'Led the program A-to-Z: device design, AutoCAD structure optimization, signal acquisition and processing, and open-source ML model training — with regular technical reports and milestone presentations to NRC partners.',
-      approach: 'Self-powered TENG microphone · AutoCAD device-geometry optimization · Python signal pipeline · data-driven sound classification.',
+      approach: 'Self-powered TENG microphone · AutoCAD device-geometry optimization · signal conditioning (oscilloscopes, rectifiers, low- and high-pass filters) · sensors of different sizes connected in parallel to raise output and accuracy · Python signal pipeline · data-driven sound classification.',
       outcome: 'Tripled the harvester’s electrical output and raised classification accuracy from ~80% to a benchmark-record 96% — on par with commercial smartphone mics — delivering three peer-reviewed papers in one year against a two-year plan.',
       keywords: ['NRC', 'self-powered sensing', 'machine learning', 'leadership'],
       icon: 'AudioLines',
@@ -3189,7 +3233,7 @@ window.SITE = {
 
   // Author list uses **…** to bold Majid's name. role: 'first' | 'co'.
   journals: [
-    { authors: '**M. Haji Bagheri**, A. A. Khan, M. F. Al Fattah, M. Al Madhoun, S. Shahzadi, A. Pan, M. S. Hasan, H. Wu, A. Aghigh, B. Bhawna, F. Légaré, V. Maheshwari, D. Ban', title: 'Lone-pair-induced lattice distortion in lead-free hybrid perovskites for high-performance nanogenerators', venue: 'Advanced Functional Materials', year: '2026', role: 'first', status: 'Accepted — DOI to follow', img: 'assets/figures/papers/014.webp', cap: 'Graphical abstract — a lead-free tin-based hybrid perovskite is designed in which stereochemically active lone-pair electrons on tin distort the crystal lattice and break its symmetry. Blended into a flexible polymer, the material converts pressure into electricity at milliwatt-scale power density and continues working far below freezing, powering a commercial wristwatch continuously at minus fifty degrees Celsius for more than 15 minutes.' },
+    { authors: '**M. Haji Bagheri**, A. A. Khan, M. F. Al Fattah, M. Al Madhoun, S. Shahzadi, A. Pan, M. S. Hasan, H. Wu, A. Aghigh, B. Bhawna, F. Légaré, V. Maheshwari, D. Ban', title: 'Lone-pair-induced lattice distortion in lead-free hybrid perovskites for high-performance nanogenerators', venue: 'Advanced Functional Materials 36, e78818', year: '2026', role: 'first', href: 'https://doi.org/10.1002/adfm.78818', img: 'assets/figures/papers/014.webp', cap: 'Graphical abstract — a lead-free tin-based hybrid perovskite is designed in which stereochemically active lone-pair electrons on tin distort the crystal lattice and break its symmetry. Blended into a flexible polymer, the material converts pressure into electricity at milliwatt-scale power density and continues working far below freezing, powering a commercial wristwatch continuously at minus fifty degrees Celsius for more than 15 minutes.' },
     { authors: '**M. Haji Bagheri**, A. Rajabi-Abhari, P. Li, A. A. Khan, C. Hao, N. R. Tanguy, D. Ban, L. Yu, N. Yan', title: 'Self-healable, recyclable, and mechanically robust vitrimer composite for high-performance triboelectric nanogenerators and self-powered wireless electronics', venue: 'Nano Energy', year: '2024', role: 'first', href: 'https://doi.org/10.1016/j.nanoen.2024.110306', img: 'assets/figures/papers/001.jpg', cap: 'FIG. 001 — PI/GP vitrimer composite-based TENG. (a) Schematic diagrams for the preparation procedure of PI/GP vitrimer composite. (b) Schematic illustration of PI/GP TENG device. PI/GP vitrimer composite demonstrates (c) recyclability and (d) self-healing properties. (e) Comparison of the tensile strength of PI/GP30 vitrimer composite from this study with self-healable polymers utilized for TENG applications in the literature. (f) The power density of PI/GP30 TENG is compared to self-healable TENGs previously reported in the literature.' },
     { authors: '**M. Haji Bagheri**, A. Rajabi-Abhari, O. Gibbs, P. Xi, A. A. Khan, F. Huang, Md. S. Hassan, N. Yan, D. Ban', title: 'Sustainable live sound monitoring and classification system enabled by a triboelectric nanogenerator and machine learning techniques', venue: 'Energy & Environmental Materials', year: '2025', role: 'first', href: 'https://doi.org/10.1002/eem2.70044', img: 'assets/figures/papers/002.jpg', cap: 'FIG. 002 — a) Diagram of the PI/GP film material preparation; SEM images showing. b) The morphology of the GP particles and c) the surface and d) the cross-sectional images of the PI/GP-coated paper. e) Schematic view of the working principle of the PI/GP-TENG device. f) Layer-by-layer diagram of the PI/GP-TENG device. g) Illustration of the developed live pipeline for audio classification.' },
     { authors: '**M. Haji Bagheri**, E. Gu, A. A. Khan, Y. Zhang, G. Xiao, M. Nankali, P. Peng, P. Xi, D. Ban', title: 'Machine-learning-enabled triboelectric nanogenerator for continuous sound monitoring and captioning', venue: 'Advanced Sensor Research', year: '2025', role: 'first', href: 'https://doi.org/10.1002/adsr.202400156', img: 'assets/figures/papers/003.jpg', cap: 'FIG. 003 — Setup for sound event monitoring and model training: From left to right, the image shows cascaded TENG devices housed within a Faraday cage, continuously capturing audio signals monitored in real-time using an oscilloscope. When a sound surpasses a predefined threshold, the device initiates recording, capturing the audio clip for subsequent analysis by the HTS-AT and Bidirectional Encoder representation from BEATs models for audio classification and EnCLAP for audio captioning. Before being processed by EnCLAP, spectral subtraction is applied to the audio clips to enhance signal clarity and quality.' },
@@ -3235,7 +3279,8 @@ window.SITE = {
       group: 'Roles',
       blurb: 'Where the work happened \u2014 three institutions, one trajectory from physics to device engineering.',
       items: [
-        { metric: 'Ph.D \u00B7 ECE (Nanotechnology) \u00B7 2022\u2013present', org: 'University of Waterloo \u00B7 Prof. Dayan Ban\u2019s Lab', bullets: ['Doctoral research in energy harvesting, self-powered sensing, and nanofabrication.', 'Leads the collaborative R&D streams below (NRC, VITC, University of Toronto).', 'Lead-free (ATHP)₂SnCl₄ perovskite piezocomposite — first-author paper accepted in Advanced Functional Materials (2026).', 'Cleanroom process integration at QNFCF: InGaN/GaN multiple-quantum-well PIN micro-photodetectors with on-chip grating couplers (~30-step flow).', 'Tools: PECVD/ALD, e-beam evaporation & sputtering, reactive-ion etching, lift-off, e-beam lithography.', 'Phase-field modeling of low-temperature ferroelectric phase transitions (Ferret / MOOSE).'] },
+        { metric: 'Nanofabrication Research Associate (part-time) \u00B7 Oct 2026\u2013present', org: 'Institute for Quantum Computing \u00B7 Prof. Jonathan Baugh\u2019s Group', bullets: ['Dopant-free GaAs/AlGaAs heterostructure devices in the QNFCF cleanroom: gated ambipolar Hall bars for 2D electron and hole gas characterization, and single-electron pumps for quantum photonics and metrology.', '5-step lithography process: mesa isolation, n- and p-type ohmic contacts, gate dielectric with vias, top gate with bond pads.', 'Maskless optical lithography (Heidelberg MLA) with bilayer resist; wet etching of GaAs/AlGaAs; recessed Ni/AuGe/Ni ohmic contacts by e-beam evaporation and rapid thermal annealing; PECVD SiO\u2082 gate dielectric; Ti/Au gates.', 'Wrote the group\u2019s Hall-bar process flow and bilingual cleanroom step guides.'] },
+        { metric: 'Ph.D \u00B7 ECE (Nanotechnology) \u00B7 2022\u2013present', org: 'University of Waterloo \u00B7 Prof. Dayan Ban\u2019s Lab', bullets: ['Doctoral research in energy harvesting, self-powered sensing, and nanofabrication.', 'Leads the collaborative R&D streams below (NRC, VITC, University of Toronto).', 'Lead-free (ATHP)₂SnCl₄ perovskite piezocomposite — first-author paper in Advanced Functional Materials (2026).', 'Collaborative project (Jan 2026–present) at QNFCF: InGaN/GaN multiple-quantum-well PIN micro-photodetectors with on-chip grating couplers and micro-LEDs (~30-step flow).', 'Tools: PECVD/ALD, e-beam evaporation & sputtering, reactive-ion etching, lift-off, sacrificial-layer removal, doping, e-beam lithography.', 'Ferroelectric and piezoelectric materials for harsh conditions: low-temperature phase transitions by experiment and phase-field simulation (Ferret / MOOSE), toward sensors for aerospace.'] },
         { metric: 'M.Sc \u00B7 Physics \u00B7 2018\u20132021', org: 'Sharif University of Technology, Tehran', bullets: ['Supervised by Prof. Ali Esfandiar (Department of Physics).', 'Led the battery research group.', 'Binder-free SnS₂/MXene Li-ion anodes.', 'Custom glove-box instrumentation.'] },
         { metric: 'B.Sc \u00B7 Physics, Condensed Matter \u00B7 2014\u20132018', org: 'Iran University of Science & Technology, Tehran', bullets: ['Ranked #1 in cohort.', 'Thesis: Monte Carlo simulation of thin-film growth (ballistic deposition, KPZ universality).'] },
       ],
@@ -3246,6 +3291,7 @@ window.SITE = {
       items: [
         { metric: 'Government/Industry', org: 'National Research Council of Canada (NRC)', bullets: ['ML-enabled self-powered acoustic sensing.', 'TENG microphone with machine-learning sound classification and captioning.'] },
         { metric: 'Industry', org: 'VITC (formerly Shimco)', bullets: ['Lead-free piezoelectric material for cryogenic energy harvesting.', 'Custom cryogenic + humidity characterization rig, built from scratch.'] },
+        { metric: 'Academic', org: 'Institute for Quantum Computing \u00B7 Prof. Jonathan Baugh', bullets: ['Ambipolar Hall bars on dopant-free GaAs/AlGaAs heterostructures for 2D electron and hole gas characterization.', 'Single-electron pumps for quantum photonics and metrology.', 'Fabricated in the QNFCF cleanroom.'] },
         { metric: 'Academic', org: 'University of Waterloo \u2013 University of Toronto \u00B7 Prof. Ning Yan', bullets: ['Self-healable, recyclable vitrimer-composite TENG for harsh-environment energy harvesting.', 'First-author paper in Nano Energy (2024).'] },
         { metric: 'Academic', org: 'University of Waterloo \u00B7 Prof. Yimin Wu', bullets: ['Ecoflex-based TENGs for low-temperature and harsh-environment energy harvesting.', 'Silicone elastomer that stays soft and elastic at sub-zero temperatures.', 'Manuscript submitted.'] },
         { metric: 'Earlier \u00B7 Iran', org: 'Parthian Battery Novin \u00B7 Iran Nano Battery Network \u00B7 Sharif Solar', bullets: ['M.Sc-era Li-ion battery R&D.', 'SnS₂/MXene anodes.', 'Custom glove-box instrumentation.'] },
@@ -3259,8 +3305,8 @@ window.SITE = {
         { metric: 'Advanced Calculus & Numerical Methods I & II', org: 'University of Waterloo · ECE', text: 'Graduate Teaching Assistant · Instructors: Prof. Russell Thompson & Peter Neathway · Spring 2024 – Fall 2026.' },
         { metric: 'Invited guest lecture · April 2026', org: 'Wilkes University, USA', text: '“Triboelectric Nanogenerator-Based Microphones Integrated with Machine Learning for Sustainable Sound Monitoring.” Invited by Dr. Asif Abdullah Khan.' },
         { metric: 'Numerical Methods', org: 'University of Waterloo · ECE', text: 'Graduate Teaching Assistant · Instructor: Prof. Douglas Wilhelm Harder · Winter 2025 & 2026.' },
-        { metric: 'Microfabrication & Thin-film Technology Lab', org: 'University of Waterloo · ECE', text: 'Graduate Lab Assistant — electronic-device simulation & fabrication · Instructor: Prof. Bahareh Sadeghimakki · Fall 2023.' },
-        { metric: 'Nano-instrumentation Lab — MEMS devices', org: 'University of Waterloo · ECE', text: 'Graduate Lab Assistant — MEMS device fabrication, simulation & characterization · Instructors: Prof. Hany Aziz & Bahareh Sadeghimakki · Winter 2023 & 2024.' },
+        { metric: 'Microfabrication & Thin-film Technology Lab', org: 'University of Waterloo · ECE', text: 'Graduate Lab Assistant — electronic-device (MOSFET) simulation & fabrication, including photolithography · Instructor: Prof. Bahareh Sadeghimakki · Fall 2023.' },
+        { metric: 'Nano-instrumentation Lab — MEMS devices & actuators', org: 'University of Waterloo · ECE', text: 'Graduate Lab Assistant — MEMS device and actuator fabrication (including photolithography), simulation & characterization · Instructors: Prof. Hany Aziz & Bahareh Sadeghimakki · Winter 2023 & 2024.' },
         { metric: 'Characterization of Nanomaterials', org: 'University of Waterloo · ECE', text: 'Graduate Teaching Assistant · Instructor: Prof. Guo-Xing Miao · Spring 2023.' },
         { metric: 'Advanced Physics Laboratory (M.Sc.)', org: 'Sharif University of Technology · Physics', text: 'Graduate Lab Assistant · Instructors: Prof. Azam Irajizad & Nima Taghavinia · Spring 2020 – Spring 2022.' },
         { metric: 'Nano-Scale Physics Laboratory (NSPL)', org: 'Sharif University of Technology · Physics', text: 'Graduate Research & Lab Assistant · Prof. Ali Esfandiar · Feb 2021 – Feb 2022.' },
@@ -3270,8 +3316,8 @@ window.SITE = {
 
   // Capabilities — grouped skills & tools, drawn from the CV Skills section.
   capabilities: [
-    { label: 'Device fabrication', items: ['PENG / TENG fabrication', 'Hybrid-perovskite crystal synthesis (inert atmosphere)', 'Piezo-polymer composite films · P(VDF-TrFE)', 'Li-ion cells & coin cells', 'Photolithography', 'CVD · PVD · sputtering · CVT', 'Spin coating · electrospinning', 'MEMS · CMOS · MOSFET · diodes', 'III-nitride (InGaN/GaN) devices', 'E-beam & maskless lithography · ALD · PECVD · RIE', 'Cleanroom operations (QNFCF)'] },
-    { label: 'Characterization', items: ['XRD · FTIR', 'SEM / EDX · TEM · AFM', 'Optical microscopy', 'I–V · C–V', 'Cyclic voltammetry · EIS', 'Single-crystal XRD (SHELX refinement)', 'SHG microscopy', 'XPS', 'd₃₃ (Berlincourt) · P–E hysteresis', 'Dielectric spectroscopy (LCR · Keithley 4200)', 'Cryogenic & humidity device testing (to −90 °C)', 'DSC · DMTA · TGA', 'Probe-station tests', 'Battery testing systems'] },
+    { label: 'Device fabrication', items: ['PENG / TENG fabrication', 'Hybrid-perovskite crystal synthesis (inert atmosphere)', 'Piezo-polymer composite films · P(VDF-TrFE)', 'Li-ion cells & coin cells', 'Photolithography', 'CVD · PVD · sputtering · CVT', 'Spin coating · electrospinning', 'MEMS · CMOS · MOSFET · diodes', 'III-nitride (InGaN/GaN) devices', 'III-V GaAs/AlGaAs heterostructure devices', 'Maskless optical lithography (Heidelberg MLA) · bilayer resist', 'E-beam lithography · ALD · PECVD · RIE', 'E-beam & thermal evaporation · lift-off', 'Wet etching of GaAs/AlGaAs · BOE', 'Ohmic contacts · rapid thermal annealing', 'Drop casting · sacrificial-layer removal · doping', 'Process-flow development & documentation', 'Cleanroom operations (QNFCF)'] },
+    { label: 'Characterization', items: ['XRD · FTIR', 'SEM / EDX · TEM · AFM', 'Optical microscopy', 'Stylus profilometry', 'I–V · C–V', 'Cyclic voltammetry · EIS', 'Single-crystal XRD (SHELX refinement)', 'SHG microscopy', 'XPS', 'd₃₃ (Berlincourt) · P–E hysteresis', 'Dielectric spectroscopy (LCR · Keithley 4200)', 'Cryogenic & humidity device testing (to −90 °C)', 'DSC · DMTA · TGA', 'Probe-station tests', 'Battery testing systems'] },
     { label: 'Simulation & modeling', items: ['DFT — Quantum ESPRESSO (PDOS · ELF · polarization)', 'Phase-field — Ferret / MOOSE', 'COMSOL', 'Ansys Lumerical', 'Monte Carlo / stochastic'] },
     { label: 'Software & data', items: ['Python', 'MATLAB', 'Machine learning / AI', 'Origin Pro', 'LaTeX', 'Data analysis & reporting'] },
     { label: 'Instrumentation, built', items: ['Cryogenic rig (−150 °C ±2 °C)', 'PID control · Arduino + GUI', 'Humidity bench (RH 5–99%)', 'Motor-tapping test benches', 'Battery-grade glove box (O₂ < ppm)', 'Glove-box electronics · Sharif Solar'] },
@@ -4192,11 +4238,14 @@ window.ORG_LINKS = {
   'Russell Thompson': 'https://uwaterloo.ca/thompson-group/about/people/thompson',
   'Peter Neathway': 'https://www.linkedin.com/in/peter-neathway/',
   'Yimin Wu': 'https://scholar.google.co.uk/citations?user=fUQsZB0AAAAJ&hl=en',
-  'Ning Yan': 'https://chem-eng.utoronto.ca/faculty-staff/faculty-members/ning-yan/'
+  'Ning Yan': 'https://chem-eng.utoronto.ca/faculty-staff/faculty-members/ning-yan/',
+  'Institute for Quantum Computing': 'https://uwaterloo.ca/institute-for-quantum-computing/',
+  'Jonathan Baugh': 'https://uwaterloo.ca/baugh-research-lab',
+  'Waterloo Institute for Nanotechnology': 'https://uwaterloo.ca/institute-for-nanotechnology/'
 };
 window.linkifyOrgs = function (text) {
   if (typeof text !== 'string') return text;
-  const tokens = ['Asif Abdullah Khan', 'Yimin Wu', 'Ning Yan', 'Russell Thompson', 'Peter Neathway', 'Douglas Wilhelm Harder', 'Bahareh Sadeghimakki', 'Azam Irajizad', 'Nima Taghavinia', 'Ali Esfandiar', 'Wilkes University', 'Hany Aziz', 'Dayan Ban', 'National Research Council of Canada (NRC)', 'VITC (Shimco)', 'Iran Nano Battery Network', 'Parthian Battery Novin', 'University of Toronto', 'Shimco', 'Sharif Solar', 'NRC'];
+  const tokens = ['Institute for Quantum Computing', 'Waterloo Institute for Nanotechnology', 'Jonathan Baugh', 'Asif Abdullah Khan', 'Yimin Wu', 'Ning Yan', 'Russell Thompson', 'Peter Neathway', 'Douglas Wilhelm Harder', 'Bahareh Sadeghimakki', 'Azam Irajizad', 'Nima Taghavinia', 'Ali Esfandiar', 'Wilkes University', 'Hany Aziz', 'Dayan Ban', 'National Research Council of Canada (NRC)', 'VITC (Shimco)', 'Iran Nano Battery Network', 'Parthian Battery Novin', 'University of Toronto', 'Shimco', 'Sharif Solar', 'NRC'];
   let parts = [text];
   let k = 0;
   tokens.forEach(function (tok) {
@@ -4378,14 +4427,14 @@ function Hero() {
     })
   }, "View CV"))), React.createElement("div", {
     className: "profile-col",
-    id: "about"
+    id: "profile"
   }, React.createElement("figure", {
     className: "profile"
   }, React.createElement("div", {
     className: "profile__bar"
   }, React.createElement("span", null, React.createElement("span", {
     className: "panel__dot"
-  }), "University of Waterloo, Waterloo Institute for Nanotechnology"), React.createElement("span", null, "PhD \xB7 Electrical and Computer Engineering \xB7 Nanotechnology")), React.createElement("img", {
+  }), "University of Waterloo \xB7 Waterloo Institute for Nanotechnology & Institute for Quantum Computing"), React.createElement("span", null, "PhD \xB7 Electrical and Computer Engineering \xB7 Nanotechnology")), React.createElement("img", {
     className: "profile__photo",
     src: S.photo,
     alt: "Majid Haji Bagheri",
@@ -4512,7 +4561,7 @@ function Research() {
   }, React.createElement("div", {
     className: "section__head"
   }, React.createElement(SectionLabel, {
-    index: "01"
+    index: "02"
   }, "Selected Projects"), React.createElement("h2", {
     className: "section__title"
   }, "Devices, materials, and the instruments that test them."), React.createElement("p", {
@@ -4549,7 +4598,11 @@ function Research() {
   }, proj.tag, " \xB7 ", proj.year))))), React.createElement("div", {
     className: "proj-detail",
     key: p.id
-  }, React.createElement("figure", {
+  }, p.gallery ? React.createElement(window.ProjGallery, {
+    key: p.id,
+    items: p.gallery,
+    title: p.title
+  }) : React.createElement("figure", {
     className: "proj-figure" + (p.pimg ? "" : " proj-figure--placeholder") + (p.pmat ? " proj-figure--matted" : "")
   }, p.pimg ? React.createElement("img", {
     src: p.pimg,
@@ -4749,7 +4802,7 @@ function Publications() {
   }, React.createElement("div", {
     className: "section__head"
   }, React.createElement(SectionLabel, {
-    index: "04"
+    index: "05"
   }, "Publications"), React.createElement("h2", {
     className: "section__title"
   }, "Peer-reviewed work, in full."), React.createElement("p", {
@@ -4959,7 +5012,7 @@ function Contact() {
   })), React.createElement("div", {
     className: "contact-grid"
   }, React.createElement("div", null, React.createElement(SectionLabel, {
-    index: "06",
+    index: "07",
     onDark: true
   }, "Contact"), React.createElement("h2", {
     className: "contact-panel__title"
@@ -5128,7 +5181,7 @@ function Experience() {
   }, React.createElement("div", {
     className: "section__head"
   }, React.createElement(SectionLabel, {
-    index: "02"
+    index: "03"
   }, "Roles & Collaborations"), React.createElement("h2", {
     className: "section__title"
   }, "Roles, the partners I’ve collaborated with, and teaching."), React.createElement("p", {
@@ -5184,7 +5237,7 @@ function Awards() {
   }, React.createElement("div", {
     className: "section__head"
   }, React.createElement(SectionLabel, {
-    index: "05"
+    index: "06"
   }, "Awards & Honors"), React.createElement("h2", {
     className: "section__title"
   }, "Recognition for research and publication."), React.createElement("p", {
@@ -5229,7 +5282,7 @@ function Capabilities() {
   }, React.createElement("div", {
     className: "section__head"
   }, React.createElement(SectionLabel, {
-    index: "03"
+    index: "04"
   }, "Capabilities"), React.createElement("h2", {
     className: "section__title"
   }, "Skills & tools, end to end."), React.createElement("p", {
@@ -5255,12 +5308,48 @@ function Capabilities() {
 window.Capabilities = Capabilities;
 </script>
 
+
+<script>
+/* About — biography section */
+function About() {
+  const { SectionLabel } = DS;
+  const S = window.SITE;
+  return React.createElement("section", { className: "section section--about", id: "about" },
+    React.createElement("div", { className: "wrap" },
+      React.createElement("div", { className: "section__head" },
+        React.createElement(SectionLabel, { index: "01" }, "About"),
+        React.createElement("h2", { className: "section__title" }, "From condensed-matter physics to devices that work where others fail.")),
+      React.createElement("div", { className: "about__body" },
+        (S.bio || []).map((para, i) => React.createElement("p", { className: "about__p", key: i }, window.linkifyOrgs(para))))));
+}
+window.About = About;
+
+/* Project figure with optional gallery (thumbnails + caption) */
+function ProjGallery({ items, title }) {
+  const [i, setI] = React.useState(0);
+  const it = items[Math.min(i, items.length - 1)];
+  return React.createElement("div", { className: "proj-gallery" },
+    React.createElement("figure", { className: "proj-figure proj-figure--gallery" },
+      React.createElement("a", { href: it.src, target: "_blank", rel: "noopener", title: "Open full size", className: "proj-gallery__open" },
+        React.createElement("img", { src: it.src, alt: it.alt || title, loading: "lazy" })),
+      ["tl", "tr", "bl", "br"].map(c => React.createElement("span", { key: c, className: "proj-figure__tick " + c }))),
+    React.createElement("p", { className: "proj-gallery__cap" }, it.cap),
+    React.createElement("div", { className: "proj-gallery__thumbs", role: "tablist", "aria-label": "Project figures" },
+      items.map((g, k) => React.createElement("button", {
+        key: k, type: "button", role: "tab", "aria-selected": k === i,
+        className: "proj-gallery__thumb" + (k === i ? " is-active" : ""),
+        onClick: () => setI(k), "aria-label": "Show figure " + (k + 1) + ": " + (g.alt || "")
+      }, React.createElement("img", { src: g.src, alt: "", loading: "lazy" })))));
+}
+window.ProjGallery = ProjGallery;
+</script>
 <script>
 function Site() {
   const {
     Nav,
     Hero,
     StatBand,
+    About,
     Research,
     Experience,
     Capabilities,
@@ -5271,7 +5360,7 @@ function Site() {
   } = window;
   return React.createElement("div", {
     className: "site"
-  }, React.createElement(Nav, null), React.createElement(Hero, null), React.createElement(StatBand, null), React.createElement(Research, null), React.createElement(Experience, null), React.createElement(Capabilities, null), React.createElement(Publications, null), React.createElement(Awards, null), React.createElement(Contact, null), React.createElement(Footer, null));
+  }, React.createElement(Nav, null), React.createElement(Hero, null), React.createElement(StatBand, null), React.createElement(About, null), React.createElement(Research, null), React.createElement(Experience, null), React.createElement(Capabilities, null), React.createElement(Publications, null), React.createElement(Awards, null), React.createElement(Contact, null), React.createElement(Footer, null));
 }
 window.Site = Site;
 </script>
