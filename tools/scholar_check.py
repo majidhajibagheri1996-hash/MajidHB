@@ -14,6 +14,10 @@ from pathlib import Path
 USER = "2ZuanigAAAAJ"
 ROOT = Path(__file__).resolve().parent.parent
 BASE = ROOT / "tools" / "scholar-baseline.json"
+# Entries Majid chose to keep as they are on the website (Dec 3, 2026): not reported as "missing".
+#   r0BpntZqJG4C  WNC 2024 Best Poster: shown under Awards, not in the conference list.
+# Also kept as is (no action needed): CSSTC year shown as 2024 on the site; IFETC author order as on the site.
+IGNORE_MISSING = {"2ZuanigAAAAJ:r0BpntZqJG4C"}
 URL = f"https://scholar.google.com/citations?user={USER}&hl=en&cstart=0&pagesize=100&sortby=pubdate"
 
 
@@ -57,7 +61,7 @@ def main():
     def same(a, b):  # tolerant title match: shared-word overlap, ignoring short words
         wa = {w for w in a.split() if len(w) > 3}; wb = {w for w in b.split() if len(w) > 3}
         return bool(wa) and len(wa & wb) / len(wa | wb) >= 0.6
-    missing = [e for e in cur if not any(same(norm(e["title"]), t) for t in site)]
+    missing = [e for e in cur if e["id"] not in IGNORE_MISSING and not any(same(norm(e["title"]), t) for t in site)]
     print(f"Scholar entries: {len(cur)} (baseline {len(base)})")
     for label, items in [("NEW since last check", new), ("REMOVED from Scholar", removed)]:
         print(f"\n## {label}: {len(items)}")
